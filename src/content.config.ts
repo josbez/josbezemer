@@ -50,4 +50,16 @@ const projects = defineCollection({
         })
 });
 
-export const collections = { blog, pages, projects };
+// Unlisted cases: only reachable by direct link, noindex, kept out of sitemap, nav and RSS.
+// Set `slug` in the frontmatter to choose the URL: /p/<slug>/
+const cases = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/cases' }),
+    schema: ({ image }) =>
+        z.object({
+            title: z.string(),
+            description: z.string().optional(),
+            seo: seoSchema(image).optional()
+        })
+});
+
+export const collections = { blog, pages, projects, cases };
