@@ -1,0 +1,29 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Unlisted: reachable only by direct link. Not in nav, sitemap or RSS, and noindex.
+export async function getStaticPaths() {
+    const cases = await getCollection('cases');
+    return cases.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+type Props = { entry: CollectionEntry<'cases'> };
+
+const { entry } = Astro.props;
+const { title, description, seo } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} showHeader={false}>
+    <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+    <article class="mb-16 sm:mb-24">
+        <header class="mb-8">
+            <h1 class="text-3xl leading-tight sm:text-5xl sm:leading-tight">{title}</h1>
+            {description && <p class="text-subtle mt-4 text-lg">{description}</p>}
+        </header>
+        <div class="prose sm:prose-lg max-w-none">
+            <Content />
+        </div>
+    </article>
+</BaseLayout>

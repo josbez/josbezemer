@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Unlisted: reachable only by direct link. Not in nav, sitemap or RSS, and noindex.
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+---
+
+<BaseLayout title="Portfolio" showHeader={false}>
+    <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+    <h1 class="mb-12 text-3xl leading-tight sm:mb-16 sm:text-5xl sm:leading-tight">Portfolio</h1>
+    {cases.map((entry) => <ProjectPreview project={entry} href={`/homepage/${entry.id}/`} class="mb-10 sm:mb-12" />)}
+</BaseLayout>

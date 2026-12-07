@@ -13,5 +13,5 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()]
     },
-    integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/styleguide') })]
+    integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/styleguide') && !page.includes('/homepage') })]
 });
