@@ -50,14 +50,15 @@ const projects = defineCollection({
         })
 });
 
-// Unlisted cases: only reachable by direct link, noindex, kept out of sitemap, nav and RSS.
-// Set `slug` in the frontmatter to choose the URL: /p/<slug>/
+// Unlisted portfolio: /portfolio/ and /portfolio/<id>/ are only reachable by direct link,
+// noindex, and kept out of sitemap, nav and RSS. The id is the filename, or `slug` in the frontmatter.
 const cases = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/cases' }),
     schema: ({ image }) =>
         z.object({
             title: z.string(),
             description: z.string().optional(),
+            order: z.number().default(0),
             seo: seoSchema(image).optional()
         })
 });
